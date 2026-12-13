@@ -3,9 +3,9 @@
 <head>
 <link rel="icon" type="image/jpeg" href="assets/showbiz-logo.jpg">
 <meta charset="UTF-8">
-<!--sb-build--><script>window.SB_BUILD="v204";(function(){var h=document.documentElement,s=function(){h.style.visibility=""};try{h.style.visibility="hidden";setTimeout(s,1500);var u=new URL(location.href);if(u.searchParams.has("_v")){u.searchParams.delete("_v");history.replaceState(null,"",u.pathname+u.search+u.hash);}fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){var k="sb_build_reload";if(!j||!j.v||j.v===window.SB_BUILD||sessionStorage.getItem(k)===j.v)return s();sessionStorage.setItem(k,j.v);var n=new URL(location.href);n.searchParams.set("_v",j.v);location.replace(n.href);}).catch(s);}catch(e){s()}})();</script><!--/sb-build-->
+<!--sb-build--><script>window.SB_BUILD="v1001";(function(){var h=document.documentElement,s=function(){h.style.visibility=""};try{h.style.visibility="hidden";setTimeout(s,1500);var u=new URL(location.href);if(u.searchParams.has("_v")){u.searchParams.delete("_v");history.replaceState(null,"",u.pathname+u.search+u.hash);}fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){var k="sb_build_reload";if(!j||!j.v||j.v===window.SB_BUILD||sessionStorage.getItem(k)===j.v)return s();sessionStorage.setItem(k,j.v);var n=new URL(location.href);n.searchParams.set("_v",j.v);location.replace(n.href);}).catch(s);}catch(e){s()}})();</script><!--/sb-build-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://fgfteqzwmtxiluqvtrak.supabase.co wss://fgfteqzwmtxiluqvtrak.supabase.co https://shrill-math-8abeshowbiz-api.alooyhelal.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
-<link rel="stylesheet" href="theme.css?v=v204">
+<link rel="stylesheet" href="theme.css?v=v1001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Showbiz | تسوّق أونلاين في الخليج</title>
 <meta name="description" content="Showbiz: سيارات وإلكترونيات وملابس وأحذية وساعات وعطور وألعاب ومنزل، بأسعار بعملتك المحلية، وتوصيل لدول الخليج.">
@@ -210,6 +210,49 @@
   .hs > .card { flex:0 0 150px; }
   .cico { display:block; width:19px; height:19px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; align-self:center; }
   .tile .cico { width:21px; height:21px; }
+  /* رسمات الفئات: خط أبيض رفيع على مربع داكن، وجزء برتقالي يتحرك بهدوء */
+  .tile { background:radial-gradient(120% 90% at 50% 0%,#2a2b30 0%,#18191c 70%); color:#f2eee8; border-color:rgba(255,255,255,.08); }
+  .tile { height:104px; gap:4px; }
+  .tile .hz-art { display:block; width:60px; height:60px; flex-shrink:0; }
+  .cat-grid2 .tile { height:112px; } .cat-grid2 .tile .hz-art { width:64px; height:64px; }
+  .hz-art svg { display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:#f2eee8; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .hz-art .ac { stroke:var(--orange); }
+  .hz-art .acf { fill:var(--orange); stroke:none; }
+  .hz-art .mv { animation:3.4s ease-in-out infinite; animation-delay:var(--d); }
+  .hz-art .fl { animation-name:hzFl; }
+  .hz-art .st { animation-name:hzSt; animation-duration:2.8s; opacity:0; }
+  .hz-art .st.s2 { animation-delay:calc(var(--d) - .9s); } .hz-art .st.s3 { animation-delay:calc(var(--d) - 1.8s); }
+  .hz-art .tw, .hz-art .pop, .hz-art .sp, .hz-art .wb, .hz-art .wr { transform-box:fill-box; transform-origin:center; }
+  .hz-art .hang { transform-box:fill-box; transform-origin:50% 0; animation-name:hzHang; }
+  .hz-art .rock, .hz-art .bal, .hz-art .fk2 { transform-box:fill-box; transform-origin:50% 100%; }
+  .hz-art .rock { animation-name:hzRock; }
+  .hz-art .bal { animation-name:hzBal; animation-duration:2.6s; } .hz-art .bal.b2 { animation-duration:3s; animation-delay:calc(var(--d) - 1.2s); } .hz-art .bal.b3 { animation-duration:2.8s; animation-delay:calc(var(--d) - 2.1s); }
+  .hz-art .jump { animation-name:hzJump; animation-duration:2.4s; animation-timing-function:cubic-bezier(.3,0,.4,1); }
+  .hz-art .pop { animation-name:hzPop; animation-duration:2.4s; }
+  .hz-art .tw { animation-name:hzTw; animation-duration:2.6s; }
+  .hz-art .sp { animation:hzSp 3s linear infinite; }
+  .hz-art .fk2 { animation-name:hzFk2; animation-duration:1.4s; }
+  .hz-art .spk { animation:hzSpk 2.6s ease-out infinite; animation-delay:var(--d); opacity:0; } .hz-art .spk.k2 { animation-delay:calc(var(--d) - 1.3s); } .hz-art .spk.k3 { animation-delay:calc(var(--d) - .6s); }
+  .hz-art .up { animation-name:hzUp; }
+  .hz-art .wb { animation-name:hzWb; }
+  .hz-art .wr { animation-name:hzWr; animation-duration:2.4s; }
+  .hz-art .trace { stroke-dasharray:60; animation:hzTrace 3s linear infinite; }
+  @keyframes hzHang { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
+  @keyframes hzRock { 0%,100% { transform:rotate(-2.5deg); } 50% { transform:rotate(2.5deg); } }
+  @keyframes hzBal { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
+  @keyframes hzJump { 0%,100% { transform:translateY(0); } 45%,60% { transform:translateY(-5px); } }
+  @keyframes hzPop { 0%,100% { transform:scale(.94); } 50% { transform:scale(1.08); } }
+  @keyframes hzFl { 0%,100% { transform:translateY(1px); } 50% { transform:translateY(-3px); } }
+  @keyframes hzSt { 0% { opacity:0; transform:translateY(5px); } 40% { opacity:.9; } 100% { opacity:0; transform:translateY(-7px); } }
+  @keyframes hzTw { 0%,100% { opacity:.3; transform:scale(.7) rotate(0); } 50% { opacity:1; transform:scale(1.05) rotate(30deg); } }
+  @keyframes hzSp { to { transform:rotate(360deg); } }
+  @keyframes hzFk2 { 0%,100% { transform:scale(.94,.9); } 50% { transform:scale(1.04,1.1); } }
+  @keyframes hzSpk { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }
+  @keyframes hzUp { 0%,100% { transform:translateY(3px); } 50% { transform:translateY(-2px); } }
+  @keyframes hzWb { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(5deg); } }
+  @keyframes hzWr { 0%,100% { transform:translate(0,0); } 25% { transform:translate(-2px,1px); } 50% { transform:translate(0,2px); } 75% { transform:translate(-1px,1px); } }
+  @keyframes hzTrace { from { stroke-dashoffset:60; } to { stroke-dashoffset:-60; } }
+  @media (prefers-reduced-motion: reduce) { .hz-art .mv, .hz-art .trace { animation:none; } .hz-art .st, .hz-art .spk { opacity:.7; } }
   .ct-name { display:flex; align-items:center; gap:11px; }
   .ct-name.sub { font-weight:400; font-size:13px; }
   .ct-arrow { margin-inline-start:auto; color:var(--muted); }
@@ -382,7 +425,7 @@
   .rv-star.on { color:var(--orange); }
   .stars { color:var(--orange); }
 </style>
-<link rel="stylesheet" href="polish.css?v=v204">
+<link rel="stylesheet" href="polish.css?v=v1001">
 </head>
 <body>
 
@@ -465,18 +508,18 @@
 </div>
 
 <!-- السكربتات بعد محتوى الصفحة: الصفحة تطلع قبل ما تخلص تنزل -->
-<script src="version.js?v=v204"></script>
-<script src="shared.js?v=v204"></script>
-<script src="cj-fetch.js?v=v204"></script>
-<script src="auth-modal.js?v=v204"></script>
-<script src="popular.js?v=v204"></script>
-<script src="flags.js?v=v204"></script>
-<script src="currency-logos.js?v=v204"></script>
-<script src="shipping.js?v=v204"></script>
-<script src="coupon.js?v=v204"></script>
-<script src="ui.js?v=v204"></script>
-<script src="strips.js?v=v204"></script>
-<script src="locations.js?v=v204"></script>
+<script src="version.js?v=v1001"></script>
+<script src="shared.js?v=v1001"></script>
+<script src="cj-fetch.js?v=v1001"></script>
+<script src="auth-modal.js?v=v1001"></script>
+<script src="popular.js?v=v1001"></script>
+<script src="flags.js?v=v1001"></script>
+<script src="currency-logos.js?v=v1001"></script>
+<script src="shipping.js?v=v1001"></script>
+<script src="coupon.js?v=v1001"></script>
+<script src="ui.js?v=v1001"></script>
+<script src="strips.js?v=v1001"></script>
+<script src="locations.js?v=v1001"></script>
 <script>try { history.scrollRestoration = "manual"; } catch (e) {}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js" integrity="sha384-K0oxqktRvaThvYgGL4G+OK2Ih6VS6Uyu7j3+7WJgp/uWM0Yv6Xi4YEiw0BB+mPfi" crossorigin="anonymous" onerror="document.write('<script src=\'https://unpkg.com/@supabase/supabase-js@2.50.0/dist/umd/supabase.js\' integrity=\'sha384-K0oxqktRvaThvYgGL4G+OK2Ih6VS6Uyu7j3+7WJgp/uWM0Yv6Xi4YEiw0BB+mPfi\' crossorigin=\'anonymous\'><\/script>')"></script>
 <script>
@@ -1769,8 +1812,52 @@
   function catIcon(id) {
     return `<svg class="cico" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[iconKey(id)]}</svg>`;
   }
+  // رسمات الفئات: خط أبيض رفيع على مربع داكن، والجزء البرتقالي أو الشكل كله يتحرك بهدوء
+  const HZ_ART = {
+    all: `<g class="mv rock"><path d="M18 44h64l-8 34H26z"/><path d="M34 44l10-18M66 44L56 26M40 54v14M50 54v14M60 54v14"/></g><circle class="mv jump acf" cx="50" cy="36" r="5"/>`,
+    sale: `<g class="mv hang"><path d="M30 20h40v60l-6-4-7 4-7-4-7 4-7-4-6 4z"/><path d="M38 32h24M38 40h14"/><g class="mv pop ac"><circle cx="44" cy="52" r="3"/><circle cx="56" cy="64" r="3"/><path d="M58 50L42 66"/></g></g>`,
+    men: `<g class="mv rock"><path d="M26 30l16-8 8 14 8-14 16 8v48H26z"/><path d="M50 36v42M42 22l-4 20 12 6M58 22l4 20-12 6"/><path class="acf" d="M60 52l9-3-2 7z"/></g>`,
+    women: `<g class="mv hang"><path d="M28 44h44q4 0 4 4l-4 28q-1 5-6 5H34q-5 0-6-5l-4-28q0-4 4-4z"/><path d="M38 44q0-20 12-20t12 20"/><path d="M45 56h10"/></g><path class="mv tw acf" d="M78 12l2 5.6 5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2z"/>`,
+    kids: `<path d="M30 48q10 18 20 34M52 38q2 22-2 44M72 50q-12 16-22 32"/><g class="mv bal ac"><ellipse cx="30" cy="35" rx="10" ry="13"/><path d="M28 48l2 2 2-2z"/></g><g class="mv bal b2 ac"><ellipse cx="52" cy="25" rx="10" ry="13"/><path d="M50 38l2 2 2-2z"/></g><g class="mv bal b3 ac"><ellipse cx="72" cy="38" rx="9.5" ry="12"/><path d="M70 50l2 2 2-2z"/></g>`,
+    gift: `<g class="mv rock"><path d="M28 52h44v28H28zM50 52v28"/><g class="mv jump ac"><rect x="24" y="42" width="52" height="10" rx="2"/><path d="M50 42v10"/><path d="M50 42c-4-9-16-10-15-3 1 5 9 4 15 3zM50 42c4-9 16-10 15-3-1 5-9 4-15 3z"/></g></g>`,
+    kitchen: `<g class="ac"><path class="mv st" d="M40 30q-3-4 0-8t0-8"/><path class="mv st s2" d="M50 28q-3-4 0-8t0-8"/><path class="mv st s3" d="M60 30q-3-4 0-8t0-8"/></g><path d="M26 50h48v18q0 12-12 12H38q-12 0-12-12z"/><path d="M26 56h-6M74 56h6"/><path d="M24 46h52"/><path d="M46 46v-4h8v4"/>`,
+    car: `<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="17"/><g class="mv sp ac"><circle cx="50" cy="50" r="5"/><path d="M50 33v12M50 55v12M33 50h12M55 50h12"/></g>`,
+    toys: `<path d="M20 58l14-6 14 6-14 6zM20 58v20l14 6V64zM48 58v20l-14 6"/><path d="M28 74l2.4-7 2.4 7M29 72h3"/><g class="mv jump ac"><circle cx="66" cy="50" r="14"/><path d="M66 36v28M52 50h28"/><path d="M56 40q10 10 0 20M76 40q-10 10 0 20"/></g>`,
+    electronics: `<g class="mv rock"><rect x="34" y="30" width="32" height="40" rx="8"/><path d="M40 30l2-10h16l2 10M40 70l2 10h16l2-10M66 46h3"/><path class="trace ac" d="M38 52h7l3-7 4 14 3-7h7"/></g>`,
+    mobile: `<g class="mv rock"><rect x="32" y="16" width="30" height="64" rx="7"/><path d="M43 22h8M44 72h6"/></g><g class="mv fl ac"><path d="M74 26v18"/><path d="M74 26l10-3v6l-10 3z"/><circle cx="70" cy="45" r="4"/></g>`,
+    health: `<path d="M40 38v-6q0-3 3-3h14q3 0 3 3v6"/><rect x="22" y="38" width="56" height="42" rx="6"/><path d="M50 49v20M40 59h20"/><path class="mv pop ac" d="M78 32l-8-8a5 5 0 0 1 8-5.6 5 5 0 0 1 8 5.6z"/>`,
+    camping: `<path d="M42 20L14 80h56z"/><path d="M42 46l-9 34M42 46l9 34"/><path d="M70 82l16-5M70 77l16 5"/><g class="mv fk2 ac"><path d="M78 52q9 10 6 20a6 6 0 0 1-12 0q-1-8 6-20z"/></g><circle class="mv spk acf" cx="76" cy="50" r="1.6"/><circle class="mv spk k2 acf" cx="82" cy="48" r="1.4"/>`,
+    beauty: `<rect x="37" y="56" width="26" height="26" rx="3"/><rect x="40" y="46" width="20" height="10" rx="1.5"/><g class="mv up ac"><path d="M43 46V30q0-6 7-12 7 6 7 12v16"/></g>`,
+    jewelry: `<g class="mv rock"><circle cx="50" cy="62" r="19"/><path d="M38 31l6-7h12l6 7-12 13z"/><path d="M38 31h24M44 24l6 7 6-7"/></g><path class="mv tw acf" d="M72 14l2 5.6 5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2z"/>`,
+    crafts: `<path d="M60 30l20 48M70 26l-6 54"/><g class="mv wb ac"><circle cx="44" cy="58" r="22"/><path d="M25 50q18-5 35 17M24 62q20-11 39 4M33 39q17 4 28 28M46 36q2 19-13 41"/></g>`,
+    stationery: `<rect x="24" y="18" width="40" height="64" rx="4"/><path d="M34 32h20M34 40h20M34 48h20M34 56h12"/><path d="M24 28h-3M24 40h-3M24 52h-3M24 64h-3M24 76h-3"/><g class="mv wr ac"><path d="M58 76l22-32 6 4-22 32z"/><path d="M58 76l6 4-7 3z"/><path d="M76 50l6 4"/></g>`,
+    party: `<path d="M22 82l14-38 24 24z"/><path d="M29 63l10 10M33 52l15 15"/><g class="ac"><path class="mv spk" d="M56 40q6-6 2-12"/><path class="mv spk k2" d="M64 50q8 0 10-8"/><path class="mv spk k3" d="M50 30q0-8 6-10"/></g><circle class="mv spk acf" cx="70" cy="30" r="2"/><circle class="mv spk k2 acf" cx="78" cy="58" r="2"/><circle class="mv spk k3 acf" cx="62" cy="22" r="1.6"/>`,
+    fun: `<g class="mv rock"><path d="M22 46q2-10 14-10h28q12 0 14 10l6 24q2 12-7 12-6 0-10-7l-3-5H40l-3 5q-4 7-10 7-9 0-7-12z"/><path d="M34 50v12M28 56h12"/><g class="mv pop acf"><circle cx="64" cy="50" r="2.8"/><circle cx="71" cy="56" r="2.8"/><circle cx="57" cy="56" r="2.8"/><circle cx="64" cy="62" r="2.8"/></g></g>`,
+    home: `<rect x="24" y="56" width="52" height="28" rx="3"/><path d="M24 70h52M45 63h10M45 77h10"/><path d="M40 44h20l-3 12H43z"/><g class="mv bal ac"><path d="M50 44q-15-6-17-21 13 2 17 21zM50 44q15-7 19-22-13 0-19 22zM50 44q-2-19 0-28 4 11 0 28z"/></g>`
+  };
+  // كل فئة تاخذ رسمتها من اسمها، وإذا ما انعرف الاسم من رابطها
+  const ART_BY_NAME = [[/رجال/, "men"], [/ألعاب|الالعاب|العاب/, "toys"], [/أطفال|اطفال/, "kids"], [/بنات|نساء|نسائ/, "women"], [/هدايا|هدية/, "gift"], [/مطبخ/, "kitchen"], [/سيار/, "car"],
+    [/موبايل|جوال|صوتي/, "mobile"], [/إلكترون|الكترون/, "electronics"], [/صحة|الصحه|عناية|العنايه/, "health"], [/تخييم|سفر|رحلات/, "camping"], [/تجميل|مكياج/, "beauty"],
+    [/إكسسوار|اكسسوار|مجوهر/, "jewelry"], [/يدوي|أشغال|اشغال/, "crafts"], [/قرطاس|مكتب/, "stationery"], [/حفل|مناسب/, "party"], [/ترفيه/, "fun"], [/بيت|منزل|تنظيم/, "home"]];
+  const ART_BY_ICON = { box: "all", percent: "sale", men: "men", women: "women", kids: "kids", gift: "gift", kitchen: "kitchen", utensils: "kitchen", jar: "kitchen", car: "car", cars: "car", wrench: "car",
+    toys: "toys", chip: "electronics", bulb: "electronics", electronics: "electronics", phone: "mobile", headphones: "mobile", health: "health", bandage: "health", drop: "health",
+    tent: "camping", plane: "camping", lipstick: "beauty", beauty: "beauty", brush: "beauty", comb: "beauty", nail: "beauty", gem: "jewelry", earring: "jewelry", chain: "jewelry", watches: "jewelry",
+    scissors: "crafts", thread: "crafts", beads: "crafts", pencil: "stationery", party: "party", tree: "party", home: "home", chair: "home", hanger: "home", sponge: "home" };
+  function artKey(iconId, label) {
+    if (iconId === "box" || iconId === "percent") return ART_BY_ICON[iconId];
+    const hit = ART_BY_NAME.find(([re]) => re.test(label || ""));
+    if (hit) return hit[1];
+    const ar = dbById && dbById.get(String(iconId)), arName = ar && ar.ar;
+    const hit2 = arName && ART_BY_NAME.find(([re]) => re.test(arName));
+    return hit2 ? hit2[1] : (ART_BY_ICON[iconKey(iconId)] || "all");
+  }
+  let artI = 0;
+  function catArt(iconId, label) {
+    const i = artI++ % 20;
+    return `<span class="hz-art" style="--d:${(i % 5) * -0.5}s" aria-hidden="true"><svg viewBox="0 0 100 100">${HZ_ART[artKey(iconId, label)]}</svg></span>`;
+  }
   function tileHTML(key, id, label, active) {
-    return `<button class="tile ${active ? "on" : ""}" data-cat="${esc(key)}">${catIcon(id)}<span>${esc(label)}</span></button>`;
+    return `<button class="tile ${active ? "on" : ""}" data-cat="${esc(key)}">${catArt(id, label)}<span>${esc(label)}</span></button>`;
   }
   // شريط الفرعيات: يظهر فقط في صفحة "كل المنتجات" للقسم الرئيسي
   function subStripHTML(node) {
