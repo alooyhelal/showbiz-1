@@ -5,9 +5,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <meta charset="utf-8">
-<!--sb-build--><script>window.SB_BUILD="v1015";(function(){var h=document.documentElement,s=function(){h.style.visibility=""};try{h.style.visibility="hidden";setTimeout(s,1500);var u=new URL(location.href);if(u.searchParams.has("_v")){u.searchParams.delete("_v");history.replaceState(null,"",u.pathname+u.search+u.hash);}fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){var k="sb_build_reload";if(!j||!j.v||j.v===window.SB_BUILD||sessionStorage.getItem(k)===j.v)return s();sessionStorage.setItem(k,j.v);var n=new URL(location.href);n.searchParams.set("_v",j.v);location.replace(n.href);}).catch(s);}catch(e){s()}})();</script><!--/sb-build-->
+<!--sb-build--><script>window.SB_BUILD="v1016";(function(){var h=document.documentElement,s=function(){h.style.visibility=""};try{h.style.visibility="hidden";setTimeout(s,1500);var u=new URL(location.href);if(u.searchParams.has("_v")){u.searchParams.delete("_v");history.replaceState(null,"",u.pathname+u.search+u.hash);}fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){var k="sb_build_reload";if(!j||!j.v||j.v===window.SB_BUILD||sessionStorage.getItem(k)===j.v)return s();sessionStorage.setItem(k,j.v);var n=new URL(location.href);n.searchParams.set("_v",j.v);location.replace(n.href);}).catch(s);}catch(e){s()}})();</script><!--/sb-build-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://fgfteqzwmtxiluqvtrak.supabase.co wss://fgfteqzwmtxiluqvtrak.supabase.co https://shrill-math-8abeshowbiz-api.alooyhelal.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
-<link rel="stylesheet" href="theme.css?v=v1015">
+<link rel="stylesheet" href="theme.css?v=v1016">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>لوحة التحكم | Showbiz</title>
@@ -647,10 +647,10 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <!-- السكربتات بعد محتوى الصفحة: الصفحة تطلع قبل ما تخلص تنزل -->
-<script src="admin-i18n.js?v=v1015"></script>
+<script src="admin-i18n.js?v=v1016"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js" integrity="sha384-K0oxqktRvaThvYgGL4G+OK2Ih6VS6Uyu7j3+7WJgp/uWM0Yv6Xi4YEiw0BB+mPfi" crossorigin="anonymous"></script>
-<script src="strips.js?v=v1015"></script>
-<script src="cj-fetch.js?v=v1015"></script>
+<script src="strips.js?v=v1016"></script>
+<script src="cj-fetch.js?v=v1016"></script>
 <script>
 (function () {
   "use strict";
@@ -2291,7 +2291,9 @@
     if (error) throw new Error(error.message);
     const val = (k) => ((data || []).find((r) => r.key === k) || {}).value;
     const g = val("s1_home_ad_groups"), h = val("home_hero_ads");
-    adDraft = normalizeGroups(Array.isArray(g) && g.length ? g : AD_DEFAULT);
+    if (!(Array.isArray(g) && g.length) && !(cache.cats || cache.published)) await loadDb();
+    const promo = Array.isArray(g) && g.length ? null : promoGroups();
+    adDraft = normalizeGroups(Array.isArray(g) && g.length ? g : (promo && promo.length ? promo : AD_DEFAULT));
     heroDraft = Array.isArray(h) && h.length ? h.slice(0, HERO_MAX).map(normalizeImg) : Array.from({ length: 3 }, () => normalizeImg(null));
   }
   // تأكيد قبل الحذف: نعم / لا
@@ -2455,7 +2457,7 @@
       kids(pid).forEach((r) => {
         const i2 = ids.concat(String(r.id)), n2 = names.concat(r.name_ar || r.name_en || "");
         const inCat = r.in_categories === undefined || r.in_categories === null ? r.kind !== "section" : r.in_categories === true;
-        out.push({ key: i2.join("/"), label: n2.join(" › "), top: !pid, inCat });
+        out.push({ key: i2.join("/"), label: n2.join(" › "), top: !pid, inCat, slug: String(r.slug || r.id) });
         walk(String(r.id), i2, n2, depth + 1);
       });
     })("", [], [], 0);
@@ -2470,26 +2472,68 @@
     ["الأطفال والألعاب", []], ["القرطاسية والمكتب", []], ["أشغال يدوية", []], ["منتجات للتغليف", []]
   ];
   // بعد الخصومات صور على طول، وبعدها فئة أو فئتين ثم صور (بدون نمط متكرر)، والمجموعات تتناوب
+  // صور الرئيسية الافتراضية: كل صورة لفئة فرعية ما لها قسم، باسمها الحرفي، وتفتحها (assets/ads/ar|en/s1/pNN-w|t.webp)
+  const HL_PROMO = [
+    ["منتجات للبنات", "المجوهرات"], ["منتجات للبنات", "الأظافر"], ["منتجات للبنات", "إكسسوارات الملابس الداخلية"], ["منتجات للتجميل", "الفرش"],
+    ["الإكسسوارات والمجوهرات", "أقراط"], ["الإكسسوارات والمجوهرات", "ميداليات"], ["الإكسسوارات والمجوهرات", "إكسسوارات النظارات والساعات"], ["الإكسسوارات والمجوهرات", "حافظات البطاقات"],
+    ["منتجات للأطفال", "مستلزمات المدرسة"], ["منتجات للأطفال", "أشغال يدوية للأطفال"], ["الموبايلات والصوتيات", "إكسسوارات السماعات"], ["هدايا", "أكياس الهدايا"],
+    ["هدايا", "بطاقات"], ["منتجات للرجال", "الصيد"], ["منتجات للرجال", "ميداليات المفاتيح"], ["منتجات للرجال", "إكسسوارات الساعات"],
+    ["منتجات للمطبخ", "حفظ الطعام"], ["منتجات للمطبخ", "تنظيف المطبخ"], ["البيت والتنظيم", "حماية الأثاث"], ["البيت والتنظيم", "تعليق وتثبيت"],
+    ["البيت والتنظيم", "الغسيل"], ["البيت والتنظيم", "تنظيم الملابس"], ["الإلكترونيات", "قطع إلكترونية"], ["الإلكترونيات", "أجهزة صغيرة"],
+    ["التخييم والسفر", "مستلزمات السفر"], ["الحفلات والمناسبات", "مستلزمات الحفلات"], ["الحفلات والمناسبات", "زينة الأعياد"], ["الصحة والعناية", "الإسعافات الأولية"],
+    ["الصحة والعناية", "النوم والراحة"], ["الصحة والعناية", "فحص المياه"], ["الصحة والعناية", "العناية الشخصية"], ["منتجات للسيارات", "مثبتات ومشابك"],
+    ["منتجات للسيارات", "أدوات الإصلاح"], ["الأطفال والألعاب", "ألعاب الأطفال"], ["الأطفال والألعاب", "ألعاب الحفلات"], ["القرطاسية والمكتب", "ملصقات وبطاقات"],
+    ["القرطاسية والمكتب", "مشابك ورق"], ["القرطاسية والمكتب", "مساكات أقلام"], ["أشغال يدوية", "خرز وحبات"], ["أشغال يدوية", "خياطة وتطريز"],
+    ["أشغال يدوية", "أزرار ومشابك"], ["منتجات للتغليف", "أكياس زيب"], ["منتجات للتغليف", "أكياس تغليف"]
+  ];
+  const HL_SIZES = [4, 2, 3];
+  const promoSrc = (i, lang, tall) => "assets/ads/" + lang + "/s1/p" + String(i + 1).padStart(2, "0") + (tall ? "-t" : "-w") + ".webp";
   const HL_RUNS = [2, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 2, 1, 1, 2, 2];
-  function defaultHL() {
+  function hlKeys() {
     const all = hlCats(), tops = all.filter((c) => c.top && c.inCat);
     const keys = [], used = new Set();
     HL_ORDER.forEach(([top, subs]) => {
       const n = tops.find((x) => !used.has(x) && x.label.trim() === top);
       if (!n) return;
       used.add(n); keys.push(n.key);
-      subs.forEach((sn) => { const k = all.find((x) => x.key.startsWith(n.key + "/") && x.key.split("/").length === 2 && x.label.split(" › ")[1].trim() === sn); if (k) keys.push(k.key); });
+      subs.forEach((sn) => { const k = all.find((x) => x.key.split("/").length === 2 && x.key.startsWith(n.key + "/") && x.label === n.label + " › " + sn); if (k) keys.push(k.key); });
     });
     tops.forEach((n) => { if (!used.has(n)) keys.push(n.key); });
+    return keys;
+  }
+  function hlSlots(keys) {
+    const at = [0];
+    let r = 0, left = 0;
+    keys.forEach((k, i) => { if (!left) left = HL_RUNS[r++ % HL_RUNS.length]; if (!--left && i < keys.length - 1) at.push(i + 1); });
+    return at;
+  }
+  // بدون صور محفوظة: مجموعة لكل مكان (4 ثم 2 ثم 3)، صورها فئات فرعية بأسمائها، وكل صورة تفتح فئتها
+  function promoGroups() {
+    const all = hlCats(), count = hlSlots(hlKeys()).length;
+    const items = [];
+    HL_PROMO.forEach(([top, sub], i) => { const k = all.find((x) => x.key.split("/").length === 2 && x.label === top + " › " + sub); if (k) items.push({ i, k }); });
+    const abs = (p) => new URL(p, location.href).href;
+    const out = [];
+    let p = 0;
+    for (let g = 0; g < count && items.length; g++) {
+      const size = HL_SIZES[g % HL_SIZES.length], tall = size === 3;
+      out.push({ id: "s1p" + g, title: "صور رقم " + (g + 1), images: Array.from({ length: size }, () => {
+        const it = items[p++ % items.length];
+        return { src: abs(promoSrc(it.i, "ar", tall)), src_en: abs(promoSrc(it.i, "en", tall)), link: abs("index.html#" + it.k.slug) };
+      }) });
+    }
+    return out;
+  }
+  function defaultHL() {
+    const keys = hlKeys(), at = new Set(hlSlots(keys));
     const out = [{ id: "p0", t: "p", cat: HL_SALE, g: "", rows: 1, hidden: false }];
     const gs = adDraft;
-    let n = 0, r = 0, left = 0;
+    let n = 0;
     const ad = () => { if (gs.length) { out.push({ id: "a" + n, t: "a", cat: "", g: gs[n % gs.length].id, rows: 1, hidden: false }); n++; } };
-    ad();
+    if (at.has(0)) ad();
     keys.forEach((k, i) => {
-      if (!left) left = HL_RUNS[r++ % HL_RUNS.length];
       out.push({ id: "p" + (i + 1), t: "p", cat: k, g: "", rows: 1, hidden: false });
-      if (!--left && i < keys.length - 1) ad();
+      if (at.has(i + 1)) ad();
     });
     return out;
   }
